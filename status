@@ -1,0 +1,1 @@
+dietspremium/status.sh
