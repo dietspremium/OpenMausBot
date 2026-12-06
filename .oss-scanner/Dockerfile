@@ -12,7 +12,7 @@
 #   docker run --rm --network none omb-scan pnpm exec vitest run server/request-auth.test.ts
 
 # Same Node line as the root Dockerfile and CI (package.json engines: node >=24).
-FROM node:24-bookworm-slim
+FROM node:26-bookworm-slim
 
 # git: tests create throwaway repositories and the engine drivers shell out to
 # it. procps: process-tree tests read `ps`. curl: for reproducers against a
