@@ -35,7 +35,9 @@ from context_client import (
 from local_agents_client import (
     delegate_to_opencode,
     generate_local_media,
+    list_workspace_repos,
     maintain_and_push_openviking,
+    resolve_repo_path,
     run_all13_cohorts_entity_audit,
     run_enterprise_smart_audit,
     run_local_entity_pipeline,
@@ -228,6 +230,10 @@ TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "prompt": {"type": "string", "description": "Actionable task prompt for Antigravity."},
+                "repo": {
+                    "type": "string",
+                    "description": "Optional repo alias: dietspremium, server, libretranslate, openviking, mirofish, openmausbot, mobile, android, mcp, files, products, ai-models, workstation.",
+                },
                 "mode": {"type": "string", "enum": ["plan", "accept-edits"], "default": "plan"},
                 "effort": {"type": "string", "enum": ["low", "medium", "high", "xhigh"], "default": "medium"},
                 "model": {"type": "string", "description": "Optional Antigravity model override."},
@@ -296,7 +302,11 @@ TOOLS: list[dict[str, Any]] = [
             "type": "object",
             "properties": {
                 "prompt": {"type": "string", "description": "Clear coding/debugging/test task instructions."},
-                "cwd": {"type": "string", "description": "Target workspace path (default: /home/code33/Projects/dietspremium/html)."},
+                "repo": {
+                    "type": "string",
+                    "description": "Repo alias: dietspremium, server, libretranslate, openviking, mirofish, openmausbot, mobile, android, mcp, files, products, doctrine-behaviors, elastica, fos-elastica, ai-models, workstation.",
+                },
+                "cwd": {"type": "string", "description": "Optional explicit path override (used if repo alias omitted)."},
                 "role": {"type": "string", "enum": ["coder", "architect", "medical"], "default": "coder"},
                 "model": {"type": "string", "description": "Optional explicit provider/model override (e.g. thinkpad/Qwen3-Coder-30B-A3B-Instruct-UD-Q4_K_XL)."},
                 "timeout_seconds": {"type": "integer", "default": 300},
@@ -398,6 +408,20 @@ TOOLS: list[dict[str, Any]] = [
             "required": ["content"],
         },
     },
+    {
+        "name": "workspace_list_repos",
+        "description": (
+            "Return the complete DietsPremium Multi-Repo Workspace Map (6 core repos: dietspremium, server, libretranslate, "
+            "openviking, mirofish, openmausbot + 7 submodules + planned mobile Flutter repo + ai-models/ai-embedder/workstation) "
+            "with live git branch, dirty file count, role, and safety rules."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "include_git_status": {"type": "boolean", "default": True},
+            },
+        },
+    },
 ]
 
 HANDLERS: dict[str, Callable[[dict[str, Any]], Any]] = {
@@ -457,6 +481,7 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], Any]] = {
         mode=a.get("mode", "plan"),
         effort=a.get("effort", "medium"),
         model=a.get("model", ""),
+        cwd=str(resolve_repo_path(repo=a.get("repo", ""), cwd=a.get("cwd", ""))) if (a.get("repo") or a.get("cwd")) else "",
         timeout_seconds=int(a.get("timeout_seconds", 240)),
         dry_run=bool(a.get("dry_run", False)),
     ),
@@ -471,6 +496,7 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], Any]] = {
     "campaign_list_drafts": lambda a: list_campaign_drafts(limit=int(a.get("limit", 20))),
     "opencode_delegate_task": lambda a: delegate_to_opencode(
         prompt=a["prompt"],
+        repo=a.get("repo", ""),
         cwd=a.get("cwd", ""),
         role=a.get("role", "coder"),
         model=a.get("model", ""),
@@ -510,6 +536,9 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], Any]] = {
         image_path=a.get("image_path", ""),
         mode=a.get("mode", "auto"),
         plan_only=bool(a.get("plan_only", False)),
+    ),
+    "workspace_list_repos": lambda a: list_workspace_repos(
+        include_git_status=bool(a.get("include_git_status", True)),
     ),
 }
 

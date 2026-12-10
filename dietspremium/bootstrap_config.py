@@ -64,13 +64,12 @@ def main() -> None:
     features.setdefault("parallelRoomJobs", True)
     features.setdefault("acpPlanLines", True)
 
-    # Configure local LAN GPU (llama.cpp on 192.168.1.243:18082) as OpenAI-compatible engine
-    if "openaiCompat" not in cfg:
-        cfg["openaiCompat"] = {
-            "key": "llamacpp",
-            "url": MIROFISH_LLM_BASE,
-            "model": MIROFISH_DEFAULT_MODEL,
-        }
+    # Configure local ThinkPad GPU router (:18083 — 8GB today / 24GB RTX 5060 Ti) as OpenAI-compatible zero-cloud engine
+    cfg["openaiCompat"] = {
+        "key": "llamacpp",
+        "url": LOCAL_LLM_BASE,
+        "model": MIROFISH_DEFAULT_MODEL,
+    }
 
     # Disable & hide Codex / ChatGPT (user explicitly wants Antigravity only, no Codex)
     instances = cfg.setdefault("instances", {})

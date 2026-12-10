@@ -22,9 +22,158 @@ from pathlib import Path
 from typing import Any
 
 DIETSPREMIUM_ROOT = Path(os.environ.get("DIETSPREMIUM_ROOT", "/home/code33/Projects/dietspremium/html"))
+WORKSTATION_ROOT = Path("/home/code33/Projects/dietspremium")
 OPENVIKING_DIR = Path(os.environ.get("OPENVIKING_DIR", "/var/www/html/openviking"))
 AI_MODELS_DIR = Path("/var/www/html/ai-models")
 MIROFISH_SCRIPTS = Path("/var/www/html/mirofish-offline/backend/scripts")
+
+# Canonical DietsPremium Multi-Repo Workspace Map (6 Core Repos + 7 Submodules + Mobile Flutter + Local AI Runtimes)
+REPOS_REGISTRY: dict[str, dict[str, str]] = {
+    "dietspremium": {
+        "path": "/home/code33/Projects/dietspremium/html",
+        "kind": "core_repo",
+        "role": "Main Web App (Symfony 8.2, PHP 8.5, React 19, Tailwind, EasyAdmin 5, FlexAdmin, WebMCP, /_mcp, API v1)",
+        "safety": "Never run bare git status over SFTP; APP_ENV=test on dietspremium-test; 9 locales zero |default.",
+    },
+    "server": {
+        "path": "/home/code33/Projects/dietspremium/server",
+        "kind": "core_repo",
+        "role": "Production & Dev Infrastructure (Docker Compose, K8s, Nginx WAF, Grafana, Cloudflare, SAML)",
+        "safety": "Zero secrets (.env.local, .env.secrets, .runtime/, saml/*.key, saml/*.crt).",
+    },
+    "libretranslate": {
+        "path": "/var/www/html/libretranslate",
+        "kind": "core_repo",
+        "role": "9-Locale Translation Engine (OPUS-MT / Argos) & Local Translation Training Studio",
+        "safety": "Respect slim-repo exclusions in /var/www/html/libretranslate/AGENTS.md; <=10MB push batches.",
+    },
+    "openviking": {
+        "path": "/var/www/html/openviking",
+        "kind": "core_repo",
+        "role": "Shared Infinite Context & Memory DB (session_handoff.md, decisions.md, entity resources)",
+        "safety": "Zero secrets; never commit .env, config/ov.conf, *.lock, workspace/_system/, workspace/vectordb/.",
+    },
+    "mirofish": {
+        "path": "/var/www/html/mirofish-offline",
+        "kind": "core_repo",
+        "role": "MiroFish Offline — 10,000-Specialist Virtual Enterprise (20 Guilds x 17 Divisions), 13 Cohorts & Cohort 13 IP Gate",
+        "safety": "Never commit .env, backend/uploads/, backend/logs/, pdf_renders/, node_modules/.",
+    },
+    "openmausbot": {
+        "path": "/var/www/html/OpenMausBot",
+        "kind": "core_repo",
+        "role": "Marvis / OpenMausBot Command Center, MCP Bridge (dietspremium-ops) & Mobile PWA/Voice UI",
+        "safety": "Never commit .runtime/, .env, tokens, or secrets.",
+    },
+    "mobile": {
+        "path": "/home/code33/Projects/dietspremium/mobile",
+        "kind": "planned_core_repo",
+        "role": "Dedicated Native Mobile App Android & iOS (Flutter/Dart #1 CEO preference, 1,000-Engineer Guild)",
+        "safety": "Keep clean isolated repo outside html/; zero hardcoded API/keystore secrets.",
+    },
+    "android": {
+        "path": "/home/code33/Projects/dietspremium/html/dietspremium-android",
+        "kind": "submodule",
+        "role": "Current Hybrid Android App (Capacitor + Native Java Bridge)",
+        "safety": "Commit & push submodule before parent dietspremium repo.",
+    },
+    "mcp": {
+        "path": "/home/code33/Projects/dietspremium/html/dietspremium-mcp",
+        "kind": "submodule",
+        "role": "Official DietsPremium MCP v2 npm package & stdio bridge",
+        "safety": "Commit & push submodule before parent dietspremium repo.",
+    },
+    "files": {
+        "path": "/home/code33/Projects/dietspremium/html/dietspremium-files",
+        "kind": "submodule",
+        "role": "Flat entity staging (entities-to-add/{recipes,foods,...}) & reference catalogs (foods.json, categories.json)",
+        "safety": "Keep flat directory; NEVER move imported JSONs into imported/.",
+    },
+    "products": {
+        "path": "/home/code33/Projects/dietspremium/html/dietspremium-products",
+        "kind": "submodule",
+        "role": "Shop products & catalog datasets",
+        "safety": "Commit & push submodule before parent dietspremium repo.",
+    },
+    "doctrine-behaviors": {
+        "path": "/home/code33/Projects/dietspremium/html/dietspremium-DoctrineBehaviors",
+        "kind": "submodule",
+        "role": "PHP 8.5 / Symfony 8.2 DoctrineBehaviors fork",
+        "safety": "Commit & push submodule before parent dietspremium repo.",
+    },
+    "elastica": {
+        "path": "/home/code33/Projects/dietspremium/html/dietspremium-Elastica",
+        "kind": "submodule",
+        "role": "OpenSearch / Elastica PHP client fork",
+        "safety": "Commit & push submodule before parent dietspremium repo.",
+    },
+    "fos-elastica": {
+        "path": "/home/code33/Projects/dietspremium/html/dietspremium-FOSElasticaBundle",
+        "kind": "submodule",
+        "role": "FOSElasticaBundle Symfony 8.2 fork",
+        "safety": "Commit & push submodule before parent dietspremium repo.",
+    },
+    "ai-models": {
+        "path": "/var/www/html/ai-models",
+        "kind": "runtime_dir",
+        "role": "Local GPU LLM router (:18083), sd-cli, media_gen.py (Z-Image-Turbo/FastWan2.2 Mode A), local_entity_pipeline.py",
+        "safety": "Scripts backed up by backup.sh to system/ai-models-scripts/; GGUF weights stay outside Git.",
+    },
+    "ai-embedder": {
+        "path": "/var/www/html/ai-embedder",
+        "kind": "runtime_dir",
+        "role": "Local Embedding Server (:8100, google/embeddinggemma-2 512d) for OpenSearch k-NN & Cohort 13 Layer 1.5",
+        "safety": "Local inference runtime.",
+    },
+    "workstation": {
+        "path": "/home/code33/Projects/dietspremium",
+        "kind": "host_scripts",
+        "role": "Host setup & disaster recovery (install.sh, backup.sh, DDEV/K8s setup, desktop launchers)",
+        "safety": "Keep install.sh & backup.sh synchronized after every infra/tool change.",
+    },
+}
+
+
+def resolve_repo_path(repo: str = "", cwd: str = "") -> Path:
+    if repo.strip():
+        key = repo.strip().lower()
+        if key in REPOS_REGISTRY:
+            return Path(REPOS_REGISTRY[key]["path"])
+        raise ValueError(f"Unknown repo alias '{repo}'. Valid aliases: {sorted(REPOS_REGISTRY.keys())}")
+    return Path(cwd).resolve() if cwd.strip() else DIETSPREMIUM_ROOT
+
+
+def list_workspace_repos(include_git_status: bool = True) -> dict[str, Any]:
+    """Return full DietsPremium multi-repo map with live branch, remote, and dirty-file counts."""
+    items: list[dict[str, Any]] = []
+    for alias, meta in REPOS_REGISTRY.items():
+        p = Path(meta["path"])
+        exists = p.is_dir()
+        entry: dict[str, Any] = {
+            "alias": alias,
+            "path": meta["path"],
+            "kind": meta["kind"],
+            "exists": exists,
+            "role": meta["role"],
+            "safety": meta["safety"],
+        }
+        if include_git_status and exists and (p / ".git").exists():
+            try:
+                br = subprocess.run(["git", "rev-parse", "--abbrev-ref", "HEAD"], cwd=str(p), capture_output=True, text=True, timeout=5)
+                st = subprocess.run(["git", "status", "--porcelain"], cwd=str(p), capture_output=True, text=True, timeout=8)
+                dirty_lines = [ln for ln in (st.stdout or "").splitlines() if ln.strip()]
+                entry["branch"] = (br.stdout or "").strip()
+                entry["dirty_count"] = len(dirty_lines)
+                entry["dirty_preview"] = dirty_lines[:8]
+            except Exception as exc:
+                entry["git_error"] = str(exc)[:120]
+        items.append(entry)
+    return {
+        "total_entries": len(items),
+        "core_repos": [x["alias"] for x in items if x["kind"] == "core_repo"],
+        "submodules": [x["alias"] for x in items if x["kind"] == "submodule"],
+        "repos": items,
+    }
 
 OPENCODE_BIN = shutil.which("opencode") or "/home/code33/.local/bin/opencode"
 if not Path(OPENCODE_BIN).is_file():
@@ -61,18 +210,19 @@ def _pick_opencode_model(role: str = "coder", explicit_model: str = "") -> str:
 
 def delegate_to_opencode(
     prompt: str,
+    repo: str = "",
     cwd: str = "",
     role: str = "coder",
     model: str = "",
     timeout_seconds: int = 300,
 ) -> dict[str, Any]:
-    """Delegate a coding, refactoring, or debugging task to local OpenCode CLI (0 cloud tokens)."""
+    """Delegate a coding, refactoring, or debugging task to local OpenCode CLI (0 cloud tokens) in ANY DietsPremium repo."""
     if not Path(OPENCODE_BIN).is_file():
         raise FileNotFoundError(f"OpenCode CLI not found at {OPENCODE_BIN}")
 
-    work_dir = Path(cwd).resolve() if cwd.strip() else DIETSPREMIUM_ROOT
+    work_dir = resolve_repo_path(repo=repo, cwd=cwd)
     if not work_dir.is_dir():
-        raise FileNotFoundError(f"Working directory does not exist: {work_dir}")
+        raise FileNotFoundError(f"Working directory does not exist: {work_dir} (alias={repo!r})")
 
     chosen_model = _pick_opencode_model(role=role, explicit_model=model)
     timeout_clamped = max(30, min(int(timeout_seconds), 900))

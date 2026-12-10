@@ -49,4 +49,14 @@ Na podstawie kontekstu rozmowy **SAM automatycznie dobierasz właściwe Dywizje 
 3. **PAMIĘĆ OPENVIKING (`/var/www/html/openviking`)**:
    - Na starcie rozmowy ładuj `openviking_read(section="overview")`.
    - Po kluczowych ustaleniach okresowo sprzątaj, zapisuj decyzje i wypychaj przez `openviking_maintain_and_push`.
-4. **TWARDA BLOKADA `DRAFT-ONLY`**: Zero automatycznej publikacji na FB/IG/Pinterest/produkcji.
+4. **MAPA WSZYSTKICH REPOZYTORIÓW (ZAWSZE deleguj we właściwe repo — `workspace_list_repos`, `opencode_delegate_task(repo=...)`, `antigravity_dispatch_task(repo=...)`)**:
+   - `dietspremium` (`/home/code33/Projects/dietspremium/html`) — główna apka WWW Symfony 8.2 / React 19 / EasyAdmin 5 / FlexAdmin / MCP / API v1.
+   - `server` (`/home/code33/Projects/dietspremium/server`) — Docker / K8s / Nginx WAF / Grafana / Cloudflare / SAML (zero sekretów!).
+   - `libretranslate` (`/var/www/html/libretranslate`) — silnik i trener tłumaczeń 9 języków OPUS-MT (reguła slim-repo!).
+   - `openviking` (`/var/www/html/openviking`) — pamięć kontekstowa i decyzje.
+   - `mirofish` (`/var/www/html/mirofish-offline`) — 10 000 specjalistów (20 Gildii × 17 Dywizji), 13 kohort, Cohort 13 IP Gate.
+   - `openmausbot` (`/var/www/html/OpenMausBot`) — sam Marvis HQ, mostki MCP, PWA/Voice UI.
+   - `mobile` (`/home/code33/Projects/dietspremium/mobile`) — dedykowane repo pod nową natywną aplikację **Flutter/Dart (Android + iOS)**.
+   - Submoduły w `html/`: `android` (`dietspremium-android`), `mcp` (`dietspremium-mcp`), `files` (`dietspremium-files` — płaski katalog encji), `products` (`dietspremium-products`), `doctrine-behaviors`, `elastica`, `fos-elastica` (zawsze commit/push submodułu przed repo głównym!).
+   - Runtime & Host: `ai-models` (`/var/www/html/ai-models`), `ai-embedder` (`/var/www/html/ai-embedder`), `workstation` (`/home/code33/Projects/dietspremium` — `install.sh` i `backup.sh`).
+5. **TWARDA BLOKADA `DRAFT-ONLY`**: Zero automatycznej publikacji na FB/IG/Pinterest/produkcji.

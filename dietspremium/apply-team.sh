@@ -22,10 +22,8 @@ export OMB_DATA_DIR="${OMB_DATA_DIR:-${ROOT_DIR}/.runtime/data}"
 
 if [ "${1:-}" = "--set-model" ] && [ -n "${2:-}" ]; then
     MODEL_SPEC="$2"
-    echo "🧠 Switching DietsPremium HQ bots to model: ${MODEL_SPEC}"
-    for BOT in "DietsPremium Strateg" "Radar Konkurencji" "Panel MiroFish" "Studio Kampanii" "Mostek Antigravity"; do
-        node --experimental-strip-types "${ROOT_DIR}/server/openmausbot.ts" set-model --port "${OMB_PORT}" "${BOT}" "${MODEL_SPEC}" || true
-    done
+    echo "🧠 Switching DietsPremium HQ partner (Marvis) to model: ${MODEL_SPEC}"
+    node --experimental-strip-types "${ROOT_DIR}/server/openmausbot.ts" set-model --port "${OMB_PORT}" "Marvis" "${MODEL_SPEC}" || true
     exit 0
 fi
 

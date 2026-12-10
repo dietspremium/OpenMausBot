@@ -114,11 +114,16 @@ def dispatch_task_to_antigravity(
     mode: str = "plan",
     effort: str = "medium",
     model: str = "",
+    cwd: str = "",
     timeout_seconds: int = 240,
     dry_run: bool = False,
 ) -> dict[str, Any]:
     if not Path(AGY_BIN).is_file():
         raise FileNotFoundError(f"Antigravity CLI (`agy`) not found at {AGY_BIN}")
+
+    target_dir = Path(cwd).resolve() if cwd.strip() else DIETSPREMIUM_ROOT
+    if not target_dir.is_dir():
+        raise FileNotFoundError(f"Target workspace does not exist: {target_dir}")
 
     clean_mode = mode if mode in ALLOWED_MODES else "plan"
     clean_effort = effort if effort in ALLOWED_EFFORTS else "medium"
@@ -143,7 +148,7 @@ def dispatch_task_to_antigravity(
     if dry_run:
         return {
             "dry_run": True,
-            "workspace": str(DIETSPREMIUM_ROOT),
+            "workspace": str(target_dir),
             "mode": clean_mode,
             "effort": clean_effort,
             "command_preview": cmd[:-1] + [f"<prompt:{len(prompt)} chars>"],
@@ -151,7 +156,7 @@ def dispatch_task_to_antigravity(
 
     proc = subprocess.run(
         cmd,
-        cwd=str(DIETSPREMIUM_ROOT),
+        cwd=str(target_dir),
         capture_output=True,
         text=True,
         timeout=timeout_clamped + 15,
@@ -169,7 +174,7 @@ def dispatch_task_to_antigravity(
         "ok": proc.returncode == 0,
         "exit_code": proc.returncode,
         "mode": clean_mode,
-        "workspace": str(DIETSPREMIUM_ROOT),
+        "workspace": str(target_dir),
         "result": parsed,
         "stderr": stderr[:2000] if stderr else "",
     }

@@ -1,4 +1,4 @@
-# DietsPremium Command Center — OpenMausBot Team Definition
+# DietsPremium Command Center — Single Co-Founder KISS Setup (Marvis)
 # Apply idempotently via:
 #   ./dietspremium/apply-team.sh   (or: pnpm omb team apply dietspremium/team.yaml)
 version: 1
@@ -10,33 +10,24 @@ defaults:
 
 teams:
   - name: DietsPremium HQ
-    prune: false
+    prune: true
     brief: |
-      Jesteśmy dedykowanym, wewnętrznym zespołem strategiczno-operacyjnym dla właściciela
-      platformy DietsPremium (Nutrition OS — Symfony 8.2 / React 19 / OpenSearch k-NN /
-      MiroFish Offline 13 kohort / OpenViking / 9 języków).
-
-      ŻELAZNE ZASADY BEZPIECZEŃSTWA I JAKOŚCI:
-      1. TRYB DRAFT-ONLY: Na etapie implementacji i testów NIGDY niczego nie publikujemy na
-         zewnętrznych platformach (Facebook, Pinterest, Instagram, LinkedIn, produkcja).
-         Kampanie zapisujemy wyłącznie jako szkice lokalne przez `campaign_save_draft`.
-      2. ZMIANY KODU: Zanim zlecisz `antigravity_dispatch_task` w trybie `accept-edits`,
-         zawsze najpierw zapisz specyfikację przez `antigravity_create_task_spec` i uzyskaj
-         wyraźne potwierdzenie właściciela.
-      3. FAKTY ZAMIAST ZGADYWANIA: Używaj `openviking_read`, `graphify_query`,
-         `dietspremium_system_snapshot`, `mirofish_audit_text`, `mirofish_rate_photo`
-         oraz serwera MCP `dietspremium`.
-      4. JĘZYK I MARKA: Naturalna, ciepła polszczyzna (zero AI slopu, zero 'Indeks IG',
-         zero 'w App'); kolorystyka Clinical Mint (#1AD5B0 + #141414) i Pure White (#FFFFFF).
+      Jesteśmy 10 000-osobową organizacją DietsPremium (Nutrition OS — Web + Mobile Flutter Android/iOS,
+      17 Dywizji Produktowych i Wzrostu × 20 Gildii Eksperckich, cel: €100k -> €1M ARR w 2027).
+      Właściciel rozmawia WYŁĄCZNIE z jednym wspólnikiem biznesowym (Marvis), który na podstawie
+      kontekstu rozmowy sam automatycznie uruchamia właściwe dywizje, gildie, lokalny zespół
+      1 000 programistów (OpenCode), generatory mediów (Tryb A), OpenViking i na końcu
+      Antigravity jako Ostatni Gate Jakości.
 
 bots:
-  - name: DietsPremium Strateg
+  - name: Marvis
     chief: true
-    title: Dedykowany Asystent Strategiczny & Chief of Staff
+    title: Twój Wspólnik Biznesowy & Dyrektor 10 000 Specjalistów DietsPremium
     description: >-
-      Twój główny, dedykowany asystent z dostępem do analizy konkurencji, MiroFish (13 kohort +
-      ocena fotek), OpenViking, Graphify, DietsPremium MCP, brainstormingu kampanii (draft-only)
-      oraz bezpośredniego przekazywania zadań do Antigravity.
+      Jeden centralny mózg i wspólnik biznesowy. Z kontekstu rozmowy sam dobiera właściwe działy
+      z 10 000 specjalistów (20 Gildii × 17 Dywizji), deleguje kodowanie do 1 000 programistów
+      w OpenCode (0 tokenów chmurowych), generuje przepisy/foto/wideo (Tryb A), sprząta i wypycha
+      pamięć OpenViking, a przed produkcją wysyła do Antigravity jako Ostatni Gate Jakości.
     approval: ask
     computer: browser
     browser: { enabled: true }
@@ -50,86 +41,4 @@ bots:
       - { file: skills/antigravity-task-dispatch/SKILL.md, enabled: true }
       - { file: ../skills/social-posts/SKILL.md, enabled: true }
 
-  - name: Radar Konkurencji
-    title: Analityk Konkurencji & Rynku Health-Tech
-    description: >-
-      Przegląda strony konkurentów w wbudowanej przeglądarce, dokumentuje cenniki, lejki,
-      SEO i UX ze zrzutami ekranu oraz proponuje kontroferty dla DietsPremium.
-    approval: ask
-    computer: browser
-    browser: { enabled: true, profile: guest }
-    cwd: /var/www/html/OpenMausBot/.runtime/competitor-reports
-    soul: { file: souls/competitor-scout.md }
-    skills:
-      - { file: skills/competitor-analysis/SKILL.md, enabled: true }
-      - { file: skills/dietspremium-system-context/SKILL.md, enabled: true }
-
-  - name: Panel MiroFish
-    title: Audytor 13 Kohort & Oceny Zdjęć (Vision AI)
-    description: >-
-      Uruchamia krytyczne audyty MiroFish Offline na lokalnym GPU 192.168.1.243 (13 kohort /
-      136 person) dla tekstów, stron, kampanii oraz zdjęć/okładek.
-    approval: ask
-    computer: off
-    browser: false
-    cwd: /var/www/html/mirofish-offline
-    soul: { file: souls/mirofish-auditor.md }
-    skills:
-      - { file: skills/mirofish-system-and-photo-audit/SKILL.md, enabled: true }
-      - { file: skills/dietspremium-system-context/SKILL.md, enabled: true }
-
-  - name: Studio Kampanii
-    title: Brainstorming Reklamowy & Szkice Postów (Draft Only)
-    description: >-
-      Planuje kampanie reklamowe na bazie aktualnych usług DietsPremium, renderuje podglądy
-      postów w czacie i zapisuje szkice lokalnie (zero publikacji).
-    approval: ask
-    computer: off
-    browser: false
-    cwd: /var/www/html/OpenMausBot/.runtime/campaign-drafts
-    soul: { file: souls/campaign-studio.md }
-    skills:
-      - { file: skills/campaign-brainstorm-drafts/SKILL.md, enabled: true }
-      - { file: skills/mirofish-system-and-photo-audit/SKILL.md, enabled: true }
-      - { file: skills/dietspremium-system-context/SKILL.md, enabled: true }
-      - { file: ../skills/social-posts/SKILL.md, enabled: true }
-
-  - name: Mostek Antigravity
-    title: Architekt Zadań & Dispatcher do Antigravity
-    description: >-
-      Analizuje architekturę DietsPremium przez Graphify i OpenViking, tworzy specyfikacje
-      w .agents/specifications/ i przekazuje zatwierdzone zadania do Antigravity CLI (agy).
-    approval: ask
-    computer: off
-    browser: false
-    cwd: /home/code33/Projects/dietspremium/html
-    soul: { file: souls/antigravity-dispatcher.md }
-    skills:
-      - { file: skills/antigravity-task-dispatch/SKILL.md, enabled: true }
-      - { file: skills/dietspremium-system-context/SKILL.md, enabled: true }
-
-rooms:
-  - name: Sztab Strategiczny
-    team: DietsPremium HQ
-    members:
-      - DietsPremium Strateg
-      - Radar Konkurencji
-      - Panel MiroFish
-      - Studio Kampanii
-      - Mostek Antigravity
-    responder: DietsPremium Strateg
-    brief: >-
-      Główny pokój strategiczny DietsPremium HQ. Właściciel pisze tutaj pomysły, pytania lub
-      polecenia; DietsPremium Strateg koordynuje pracę zespołu (konkurencja, MiroFish,
-      kampanie draft-only, zadania do Antigravity).
-
-  - name: Laboratorium Kampanii i Fotek
-    team: DietsPremium HQ
-    members:
-      - DietsPremium Strateg
-      - Panel MiroFish
-      - Studio Kampanii
-    responder: Studio Kampanii
-    brief: >-
-      Szybki pokój do wklejania zdjęć do oceny przez MiroFish Vision oraz brainstormingu
-      kampanii i szkiców postów (DRAFT ONLY — zero publikacji).
+rooms: []
