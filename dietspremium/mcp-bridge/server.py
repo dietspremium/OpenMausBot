@@ -32,6 +32,14 @@ from context_client import (
     remember_in_openviking,
     run_graphify_query,
 )
+from local_agents_client import (
+    delegate_to_opencode,
+    generate_local_media,
+    maintain_and_push_openviking,
+    run_all13_cohorts_entity_audit,
+    run_enterprise_smart_audit,
+    run_local_entity_pipeline,
+)
 from mirofish_client import (
     audit_text_with_cohorts,
     list_cohorts_and_verdicts,
@@ -276,6 +284,120 @@ TOOLS: list[dict[str, Any]] = [
             "properties": {"limit": {"type": "integer", "default": 20}},
         },
     },
+    {
+        "name": "opencode_delegate_task",
+        "description": (
+            "FIRST-LINE LOCAL CODING TEAM (0 cloud tokens): Delegate PHP/Symfony/Twig/TypeScript/React/Java Android "
+            "coding, debugging, refactoring, or tests to local OpenCode CLI running on the user's two local GPU servers "
+            "(`thinkpad :18083` Qwen3-Coder-30B/Qwen4-35B on 24GB or `lan243 :18082` Qwen3.5-9B on 8GB). "
+            "ALWAYS try local OpenCode FIRST before escalating complex architecture/prod-gate tasks to `antigravity_dispatch_task`."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "prompt": {"type": "string", "description": "Clear coding/debugging/test task instructions."},
+                "cwd": {"type": "string", "description": "Target workspace path (default: /home/code33/Projects/dietspremium/html)."},
+                "role": {"type": "string", "enum": ["coder", "architect", "medical"], "default": "coder"},
+                "model": {"type": "string", "description": "Optional explicit provider/model override (e.g. thinkpad/Qwen3-Coder-30B-A3B-Instruct-UD-Q4_K_XL)."},
+                "timeout_seconds": {"type": "integer", "default": 300},
+            },
+            "required": ["prompt"],
+        },
+    },
+    {
+        "name": "entity_pipeline_run",
+        "description": (
+            "100% LOCAL ZERO-CLOUD PIPELINE: Turn a screenshot/photo or PDF page into a schema-complete DietsPremium "
+            "recipe, food, or diet-template JSON (DB IDs, Zero-Scale household units, allergens, PL/DE/EN) + Apache 2.0 "
+            "studio photo (`Z-Image-Turbo`) + Cohort 13 Legal/IP Gate."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "entity": {"type": "string", "enum": ["recipe", "food", "diet-template"], "default": "recipe"},
+                "input_path": {"type": "string", "description": "Absolute local path to screenshot JPG/PNG or PDF."},
+                "writer_id": {"type": "integer", "default": 20},
+                "mode": {"type": "string", "enum": ["auto", "8gb-dual", "24gb"], "default": "auto"},
+                "save_final": {"type": "boolean", "default": False},
+                "skip_photo": {"type": "boolean", "default": False},
+            },
+            "required": ["input_path"],
+        },
+    },
+    {
+        "name": "mirofish_all13_entity_audit",
+        "description": (
+            "Run ALL 13 canonical MiroFish Offline cohorts (136 personas: Clinical/IO/Pregnancy/DASH/Allergies/B2B "
+            "Dietitians/Trainers/B2C/SEO/UX/VC/Legal/IP) + Dual-Vision photo audit on a staged entity JSON using local GPUs."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "candidate_json": {"type": "string", "description": "Absolute path to staged entity JSON."},
+                "image_path": {"type": "string", "description": "Optional path to generated photo for Dual-Vision audit."},
+                "mode": {"type": "string", "enum": ["auto", "8gb-dual", "24gb"], "default": "auto"},
+            },
+            "required": ["candidate_json"],
+        },
+    },
+    {
+        "name": "local_media_generate",
+        "description": (
+            "Generate 100% local commercial-safe Apache 2.0 media (zero ComfyUI): studio dish/ingredient/anatomy photos "
+            "via `Z-Image-Turbo` or instructional muscle-highlight exercise videos via `FastWan2.2-TI2V-5B`."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "kind": {"type": "string", "enum": ["photo", "exercise-video"], "default": "photo"},
+                "prompt_or_exercise": {"type": "string", "description": "Dish/photo prompt OR exercise preset (squat, chest_press, pushup, deadlift, bicep_curl, lunge)."},
+                "output_path": {"type": "string", "description": "Absolute output .jpg or .mp4 path."},
+                "style": {"type": "string", "enum": ["dish", "ingredient", "diet-cover", "anatomy-exercise", "raw"], "default": "dish"},
+                "muscle": {"type": "string", "description": "Optional muscle highlight override for exercise-video."},
+                "start_image": {"type": "string", "description": "Optional pre-rendered anatomical start-frame .jpg path."},
+            },
+            "required": ["prompt_or_exercise", "output_path"],
+        },
+    },
+    {
+        "name": "openviking_maintain_and_push",
+        "description": (
+            "Tidy OpenViking memory (`/var/www/html/openviking`), overwrite `session_handoff.md` in-place with active "
+            "business/technical context, optionally record a concise permanent decision in `decisions.md` (size-capped), "
+            "and commit + push cleanly to GitHub so both OpenMausBot and Antigravity stay 100% synchronized."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "handoff_summary": {"type": "string", "description": "Concise current priorities, WIP state, and open business/tech traps."},
+                "decision_title": {"type": "string", "description": "Optional short title of a confirmed decision."},
+                "decision_details": {"type": "string", "description": "Optional concise rationale & action points for the decision."},
+                "commit_message": {"type": "string", "description": "Optional git commit message."},
+                "push_to_github": {"type": "boolean", "default": True},
+            },
+        },
+    },
+    {
+        "name": "enterprise_smart_route_audit",
+        "description": (
+            "10,000-SPECIALIST VIRTUAL ENTERPRISE SMART AUTO-ROUTER & DUAL-MODEL AUDITOR: Automatically selects the exact "
+            "logically required Product Division(s) (16 divisions covering every DietsPremium entity & Android/iOS mobile app) "
+            "and cross-functional Specialist Guilds (Management KISS/DRY/Lego, 1,000-Engineer Guild, Senior UI/UX, Critical QA, "
+            "WCAG Disabled Users, Security Hackers, Clinical & Sports Doctors, Dietitians, Trainers/Physio/Athletes, Full Family "
+            "Users, Lawyers & Judges, Marketing/SEO, Sales/CRO, VC Investors) and runs a 100% local Dual-Model GPU audit."
+        ),
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "content": {"type": "string", "description": "Task, feature spec, UI flow, entity draft, or question to route & audit."},
+                "division": {"type": "string", "description": "Optional explicit division ID hint (auto-detected if omitted)."},
+                "image_path": {"type": "string", "description": "Optional path to UI/mobile screenshot or photo for Dual-Vision audit."},
+                "mode": {"type": "string", "enum": ["auto", "8gb-dual", "24gb"], "default": "auto"},
+                "plan_only": {"type": "boolean", "default": False, "description": "Set true for instant smart squad routing plan without running LLMs."},
+            },
+            "required": ["content"],
+        },
+    },
 ]
 
 HANDLERS: dict[str, Callable[[dict[str, Any]], Any]] = {
@@ -347,6 +469,48 @@ HANDLERS: dict[str, Callable[[dict[str, Any]], Any]] = {
         notes=a.get("notes", ""),
     ),
     "campaign_list_drafts": lambda a: list_campaign_drafts(limit=int(a.get("limit", 20))),
+    "opencode_delegate_task": lambda a: delegate_to_opencode(
+        prompt=a["prompt"],
+        cwd=a.get("cwd", ""),
+        role=a.get("role", "coder"),
+        model=a.get("model", ""),
+        timeout_seconds=int(a.get("timeout_seconds", 300)),
+    ),
+    "entity_pipeline_run": lambda a: run_local_entity_pipeline(
+        entity=a.get("entity", "recipe"),
+        input_path=a["input_path"],
+        writer_id=int(a.get("writer_id", 20)),
+        mode=a.get("mode", "auto"),
+        save_final=bool(a.get("save_final", False)),
+        skip_photo=bool(a.get("skip_photo", False)),
+    ),
+    "mirofish_all13_entity_audit": lambda a: run_all13_cohorts_entity_audit(
+        candidate_json=a["candidate_json"],
+        image_path=a.get("image_path", ""),
+        mode=a.get("mode", "auto"),
+    ),
+    "local_media_generate": lambda a: generate_local_media(
+        kind=a.get("kind", "photo"),
+        prompt_or_exercise=a["prompt_or_exercise"],
+        output_path=a["output_path"],
+        style=a.get("style", "dish"),
+        muscle=a.get("muscle", ""),
+        start_image=a.get("start_image", ""),
+    ),
+    "openviking_maintain_and_push": lambda a: maintain_and_push_openviking(
+        handoff_summary=a.get("handoff_summary", ""),
+        decision_title=a.get("decision_title", ""),
+        decision_details=a.get("decision_details", ""),
+        commit_message=a.get("commit_message", ""),
+        push_to_github=bool(a.get("push_to_github", True)),
+    ),
+    "enterprise_smart_route_audit": lambda a: run_enterprise_smart_audit(
+        content=a["content"],
+        division=a.get("division", ""),
+        image_path=a.get("image_path", ""),
+        mode=a.get("mode", "auto"),
+        plan_only=bool(a.get("plan_only", False)),
+    ),
 }
 
 

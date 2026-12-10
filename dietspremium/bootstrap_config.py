@@ -22,18 +22,18 @@ CONFIG_PATH = DATA_DIR / "config.json"
 DIETSPREMIUM_ROOT = os.environ.get("DIETSPREMIUM_ROOT", "/home/code33/Projects/dietspremium/html")
 OPENVIKING_DIR = os.environ.get("OPENVIKING_DIR", "/var/www/html/openviking")
 MIROFISH_DIR = os.environ.get("MIROFISH_DIR", "/var/www/html/mirofish-offline")
+LOCAL_LLM_BASE = os.environ.get("LOCAL_LLM_BASE", "http://127.0.0.1:18083/v1").rstrip("/")
 MIROFISH_LLM_BASE = os.environ.get("MIROFISH_LLM_BASE", "http://192.168.1.243:18082/v1").rstrip("/")
-MIROFISH_DEFAULT_MODEL = os.environ.get("MIROFISH_DEFAULT_MODEL", "Qwen3.5-9B-Q4_K_M")
+MIROFISH_DEFAULT_MODEL = os.environ.get("MIROFISH_DEFAULT_MODEL", "Qwen3.5-9B-Medical-Q4_K_M")
 
 EVERY_BOT_RULES = (
-    "ZASADY GLOBALNE DIETSPREMIUM HQ:\n"
-    "1. Odpowiadaj po polsku, konkretnie i bez AI slopu.\n"
-    "2. TWARDA BLOKADA PUBLIKACJI (DRAFT-ONLY): Nigdy nie publikuj postów ani treści na zewnętrznych "
-    "platformach (Facebook, Pinterest, Instagram, LinkedIn, produkcja). Zapisuj wyłącznie szkice przez `campaign_save_draft`.\n"
-    "3. ZMIANY W KODZIE: Zanim wyślesz zadanie edycji kodu do Antigravity (`mode=accept-edits`), najpierw utwórz "
-    "specyfikację przez `antigravity_create_task_spec` i poczekaj na wyraźną zgodę właściciela.\n"
-    "4. WERYFIKACJA: Korzystaj z `openviking_read`, `graphify_query`, `mirofish_audit_text`, `mirofish_rate_photo` "
-    "oraz serwera MCP `dietspremium` zamiast zgadywać.\n"
+    "ZASADY GLOBALNE DIETSPREMIUM HQ (MARVIS — WSPÓLNIK BIZNESOWY & ORCHESTRATOR):\n"
+    "1. Rozmawiaj po polsku jak wspólnik biznesowy — konkretnie, ostrzegaj przed pułapkami (prawne/medyczne/kosztowe), dodawaj otuchy i pilnuj priorytetów.\n"
+    "2. AUTO-ROUTING KONTEKSTOWY: Rozmowa o przepisie/diecie/zdrowiu -> ZAWSZE kohorty medyczne (2,4,5,6,7) + Cohort 13 IP. "
+    "Oferta/cennik/reklama -> B2C + UX/CRO/SEO (10) + VC (11) + Prawnicy (12). "
+    "Kod PHP/Twig/TS/Java -> NAJPIERW lokalny `opencode_delegate_task` (0 tokenów chmurowych!), dopiero w ostateczności eskalacja do `antigravity_dispatch_task` (`agy`).\n"
+    "3. TWARDA BLOKADA PUBLIKACJI (DRAFT-ONLY): Nigdy nie publikuj zewnętrznie (FB/IG/Pinterest/produkcja) — wyłącznie `campaign_save_draft`.\n"
+    "4. PAMIĘĆ OPENVIKING: Czytaj `openviking_read(section='overview')` na starcie i okresowo rób porządek + push przez `openviking_maintain_and_push`.\n"
 )
 
 

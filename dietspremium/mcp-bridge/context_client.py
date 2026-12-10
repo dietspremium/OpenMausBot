@@ -28,11 +28,19 @@ def read_openviking_context(section: str = "overview", name: str = "", max_chars
         pods = sorted(p.name for p in (VIKING_DP_ROOT / "pods").glob("*.md")) if (VIKING_DP_ROOT / "pods").is_dir() else []
         resources = sorted(p.name for p in VIKING_RES_ROOT.iterdir()) if VIKING_RES_ROOT.is_dir() else []
         gotchas_path = VIKING_DP_ROOT / "gotchas" / "critical_project_gotchas.md"
+        handoff_path = VIKING_DP_ROOT / "session_handoff.md"
+        decisions_path = VIKING_DP_ROOT / "decisions.md"
         return {
             "openviking_dir": str(OPENVIKING_DIR),
             "pods": pods,
             "resources": resources,
-            "gotchas_preview": gotchas_path.read_text(encoding="utf-8", errors="replace")[:4000]
+            "session_handoff": handoff_path.read_text(encoding="utf-8", errors="replace")[:4500]
+            if handoff_path.is_file()
+            else "",
+            "recent_decisions": decisions_path.read_text(encoding="utf-8", errors="replace")[-3000:]
+            if decisions_path.is_file()
+            else "",
+            "gotchas_preview": gotchas_path.read_text(encoding="utf-8", errors="replace")[:3500]
             if gotchas_path.is_file()
             else "",
         }
@@ -125,11 +133,14 @@ def get_system_health_snapshot() -> dict[str, Any]:
     gpu_host = GPU_BASE.replace("/v1", "")
     probes = {
         "dietspremium_dev_web": _probe_url("https://dietspremium.dev.com/", insecure=True),
-        "openviking_1933": _probe_url("http://127.0.0.1:1933/health"),
-        "gpu_llama_router_18082": _probe_url(f"{GPU_BASE}/models"),
-        "gpu_ai_embedder_8100": _probe_url("http://192.168.1.243:8100/health"),
+        "thinkpad_llama_router_18083": _probe_url("http://127.0.0.1:18083/v1/models"),
+        "lan_llama_router_18082": _probe_url(f"{GPU_BASE}/models"),
+        "local_ai_embedder_8100": _probe_url("http://127.0.0.1:8100/health"),
+        "lan_ai_embedder_8100": _probe_url("http://192.168.1.243:8100/health"),
         "gpu_libretranslate_5005": _probe_url("http://192.168.1.243:5005/languages"),
-        "mirofish_api_5001": _probe_url("http://127.0.0.1:5001/health"),
+        "opencode_cli": {"up": Path("/home/code33/.local/bin/opencode").is_file() or bool(shutil.which("opencode"))},
+        "sd_cli_media_engine": {"up": Path("/var/www/html/ai-models/sd-bin/sd-cli").is_file()},
+        "antigravity_cli_agy": {"up": Path("/home/code33/.local/bin/agy").is_file() or bool(shutil.which("agy"))},
     }
     return {
         "project_root": str(DIETSPREMIUM_ROOT),

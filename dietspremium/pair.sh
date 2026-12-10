@@ -11,6 +11,11 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
+for _p in "${HOME}/.nvm/versions/node/"*/bin "${HOME}/.local/share/pnpm" "${HOME}/.local/bin" "/usr/local/bin"; do
+    [ -d "${_p}" ] && PATH="${_p}:${PATH}"
+done
+export PATH
+
 if [ -f "${SCRIPT_DIR}/.env" ]; then
     set -a
     # shellcheck disable=SC1091

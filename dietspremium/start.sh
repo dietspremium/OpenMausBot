@@ -21,6 +21,12 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
 ROOT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
+# Ensure NVM Node, pnpm, OpenCode, and Antigravity CLI are always on PATH (crucial for GNOME .desktop launch)
+for _p in "${HOME}/.nvm/versions/node/"*/bin "${HOME}/.local/share/pnpm" "${HOME}/.opencode/bin" "${HOME}/.local/bin" "/usr/local/bin"; do
+    [ -d "${_p}" ] && PATH="${_p}:${PATH}"
+done
+export PATH
+
 if [ -f "${SCRIPT_DIR}/.env" ]; then
     set -a
     # shellcheck disable=SC1091
@@ -150,7 +156,11 @@ if [ "${FOREGROUND}" -eq 1 ]; then
     exec node "${SERVE_ARGS[@]}"
 fi
 
-nohup node "${SERVE_ARGS[@]}" >"${LOG_FILE}" 2>&1 &
+if command -v setsid >/dev/null 2>&1; then
+    setsid node "${SERVE_ARGS[@]}" </dev/null >"${LOG_FILE}" 2>&1 &
+else
+    nohup node "${SERVE_ARGS[@]}" </dev/null >"${LOG_FILE}" 2>&1 &
+fi
 NEW_PID=$!
 echo "${NEW_PID}" > "${PID_FILE}"
 
