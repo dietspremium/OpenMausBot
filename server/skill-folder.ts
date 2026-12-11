@@ -1,7 +1,7 @@
 // A skill folder brought in from outside: SKILL.md and every file beside it, written once into a fresh folder and
 // checked by hash whenever it is used, never read or written through a link.
 import { createHash } from "node:crypto";
-import { closeSync, constants, fstatSync, lstatSync, mkdirSync, openSync, readFileSync, writeFileSync } from "node:fs";
+import { closeSync, constants, fstatSync, fsyncSync, lstatSync, mkdirSync, openSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { z } from "zod";
 
@@ -166,6 +166,32 @@ export function skillImportSummary(
   };
 }
 
+function writeFileExclusiveDurable(path: string, content: string | Uint8Array, mode: number): void {
+  const fd = openSync(path, constants.O_WRONLY | constants.O_CREAT | constants.O_EXCL, mode);
+  try {
+    writeFileSync(fd, content);
+    fsyncSync(fd);
+  } finally {
+    closeSync(fd);
+  }
+}
+
+function syncDirectoryBestEffort(dir: string): void {
+  if (process.platform === "win32") return;
+  let fd: number | null = null;
+  try {
+    fd = openSync(dir, constants.O_RDONLY);
+    fsyncSync(fd);
+  } catch {
+  } finally {
+    if (fd !== null) {
+      try {
+        closeSync(fd);
+      } catch {}
+    }
+  }
+}
+
 /** Into `folder`, which must not exist yet: each level created as a real folder, never over or through anything. */
 export function writeSkillFolder(
   folder: string,
@@ -173,7 +199,8 @@ export function writeSkillFolder(
   files: ReadonlyArray<{ path: string; content: string | Uint8Array; executable?: boolean }>,
 ): void {
   mkdirSync(folder, { mode: 0o700 });
-  writeFileSync(join(folder, "SKILL.md"), skillMd, { mode: 0o600, flag: "wx" });
+  writeFileExclusiveDurable(join(folder, "SKILL.md"), skillMd, 0o600);
+  const syncedDirs = new Set<string>([folder]);
   for (const file of files) {
     const target = resolve(folder, file.path);
     // Security: refused here too, whatever the caller checked, so no path can leave the folder.
@@ -186,9 +213,11 @@ export function writeSkillFolder(
       at = join(at, part);
       if (directoryEntryState(at) === "missing") mkdirSync(at, { mode: 0o700 });
       if (directoryEntryState(at) !== "directory") throw new Error(`${file.path} has no real folder to go in`);
+      syncedDirs.add(at);
     }
-    writeFileSync(target, file.content, { mode: file.executable ? 0o700 : 0o600, flag: "wx" });
+    writeFileExclusiveDurable(target, file.content, file.executable ? 0o700 : 0o600);
   }
+  for (const dir of syncedDirs) syncDirectoryBestEffort(dir);
 }
 
 export function readNoFollow(path: string): Buffer | null {
