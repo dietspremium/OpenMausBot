@@ -61,7 +61,17 @@ export function replaceBotQueues(state: AppState, queues: AppState["pendingQueue
   for (const [threadId, entries] of Object.entries(state.pendingQueued)) {
     if (groupThreads.has(threadId)) pendingQueued[threadId] = entries;
     else for (const entry of entries) {
-      if (!liveIds.has(entry.queueId)) consumedQueueIds = rememberConsumedQueueId(consumedQueueIds, entry.queueId);
+      if (!liveIds.has(entry.queueId)) {
+        // Keep entries that are less than 20 seconds old (20000ms)
+        if (entry.queuedAt && Date.now() - entry.queuedAt < 20000) {
+          // Keep the entry, don't drop or tombstone it
+          if (!pendingQueued[threadId]) pendingQueued[threadId] = [];
+          pendingQueued[threadId]!.push(entry);
+        } else {
+          // Drop and tombstone entries that are older or don't have a queuedAt timestamp
+          consumedQueueIds = rememberConsumedQueueId(consumedQueueIds, entry.queueId);
+        }
+      }
     }
   }
   return { ...state, pendingQueued, consumedQueueIds };
