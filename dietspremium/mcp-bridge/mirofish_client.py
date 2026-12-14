@@ -23,7 +23,7 @@ from typing import Any
 
 from PIL import Image, ImageFilter, ImageStat
 
-MIROFISH_DIR = Path(os.environ.get("MIROFISH_DIR", "/var/www/html/mirofish-offline"))
+MIROFISH_DIR = Path(os.environ.get("MIROLAB_DIR", os.environ.get("MIROFISH_DIR", "/var/www/html/mirolab")))
 DIETSPREMIUM_ROOT = Path(os.environ.get("DIETSPREMIUM_ROOT", "/home/code33/Projects/dietspremium/html"))
 DEFAULT_LLM_BASE = os.environ.get("MIROFISH_LLM_BASE", "http://192.168.1.243:18082/v1").rstrip("/")
 
@@ -69,7 +69,7 @@ def _load_env_secrets() -> dict[str, str]:
 
 
 def load_canonical_cohorts() -> list[dict[str, Any]]:
-    cohorts_file = MIROFISH_DIR / "backend" / "app" / "services" / "dietspremium_swarm_cohorts.py"
+    cohorts_file = MIROFISH_DIR / "mirolab" / "population_25k.py"
     if not cohorts_file.is_file():
         raise FileNotFoundError(f"Canonical cohorts file not found: {cohorts_file}")
     spec = importlib.util.spec_from_file_location("dp_swarm_cohorts", cohorts_file)

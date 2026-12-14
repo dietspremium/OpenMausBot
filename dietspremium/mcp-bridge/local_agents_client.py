@@ -25,7 +25,9 @@ DIETSPREMIUM_ROOT = Path(os.environ.get("DIETSPREMIUM_ROOT", "/home/code33/Proje
 WORKSTATION_ROOT = Path("/home/code33/Projects/dietspremium")
 OPENVIKING_DIR = Path(os.environ.get("OPENVIKING_DIR", "/var/www/html/openviking"))
 AI_MODELS_DIR = Path("/var/www/html/ai-models")
-MIROFISH_SCRIPTS = Path("/var/www/html/mirofish-offline/backend/scripts")
+MIROLAB_DIR = Path("/var/www/html/mirolab")
+MIROLAB_PYTHON = MIROLAB_DIR / ".venv" / "bin" / "python"
+MIROFISH_SCRIPTS = MIROLAB_DIR / "mirolab"
 
 # Canonical DietsPremium Multi-Repo Workspace Map (6 Core Repos + 7 Submodules + Mobile Flutter + Local AI Runtimes)
 REPOS_REGISTRY: dict[str, dict[str, str]] = {
@@ -54,9 +56,9 @@ REPOS_REGISTRY: dict[str, dict[str, str]] = {
         "safety": "Zero secrets; never commit .env, config/ov.conf, *.lock, workspace/_system/, workspace/vectordb/.",
     },
     "mirofish": {
-        "path": "/var/www/html/mirofish-offline",
+        "path": "/var/www/html/mirolab",
         "kind": "core_repo",
-        "role": "MiroFish Offline — 10,000-Specialist Virtual Enterprise (20 Guilds x 17 Divisions), 13 Cohorts & Cohort 13 IP Gate",
+        "role": "MiroLab 3-Layer Engine — 25,000 Personas (40% Internal 10k / 60% External 15k), System 1 Laya + System 2 TinyTroupe Vision + System 3 Loop",
         "safety": "Never commit .env, backend/uploads/, backend/logs/, pdf_renders/, node_modules/.",
     },
     "openmausbot": {
