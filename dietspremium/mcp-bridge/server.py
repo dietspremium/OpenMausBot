@@ -2,7 +2,7 @@
 """DietsPremium Ops MCP Server (JSON-RPC 2.0 over stdio, zero external SDK deps).
 
 Exposes DietsPremium's operational superpowers to OpenMausBot:
-- MiroFish Offline 13-Cohort Text & System Audits (LAN GPU 192.168.1.243:18082)
+- MiroLab 13-Cohort Text & System Audits (LAN GPU 192.168.1.243:18082)
 - MiroFish Multimodal Photo Rating (Pillow forensics + Vision + 13-Cohort GPU)
 - Antigravity CLI (`agy`) Task & Specification Dispatch
 - OpenViking Infinite Memory + Graphify AST Architecture Queries
@@ -60,7 +60,7 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "mirofish_list_cohorts",
         "description": (
-            "List all 13 canonical DietsPremium MiroFish Offline audience cohorts (136 personas across B2C, B2B, "
+            "List all 13 canonical DietsPremium MiroLab audience cohorts (136 personas across B2C, B2B, "
             "UX/CRO/SEO/WCAG, Investors, Legal/UOKiK/RODO, Copyright/Plagiarism), active GPU model on 192.168.1.243:18082, "
             "and recent historical verdict JSON files."
         ),
@@ -69,7 +69,7 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "mirofish_audit_text",
         "description": (
-            "Run a live MiroFish Offline multi-cohort audience audit on DietsPremium copy, system/feature ideas, "
+            "Run a live MiroLab multi-cohort audience audit on DietsPremium copy, system/feature ideas, "
             "landing page concepts, pricing, or social media campaign posts using the local GPU node (192.168.1.243:18082). "
             "Returns per-cohort scores (0-100), spokesperson feedback, flaws, and actionable fixes."
         ),
@@ -102,7 +102,7 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "mirofish_rate_photo",
         "description": (
-            "Evaluate a photo, hero image, diet/ebook cover, product shot, or social media graphic with MiroFish Offline: "
+            "Evaluate a photo, hero image, diet/ebook cover, product shot, or social media graphic with MiroLab: "
             "combines Pillow pixel/WCAG/EXIF forensics + Vision LLM pixel inspection + multi-cohort MiroFish GPU scoring."
         ),
         "inputSchema": {
@@ -134,7 +134,7 @@ TOOLS: list[dict[str, Any]] = [
     },
     {
         "name": "mirofish_read_verdict",
-        "description": "Read an existing historical MiroFish verdict JSON file from /var/www/html/mirofish-offline/.",
+        "description": "Read an existing historical MiroLab verdict JSON file from /var/www/html/mirolab/.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -337,7 +337,7 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "mirofish_all13_entity_audit",
         "description": (
-            "Run ALL 13 canonical MiroFish Offline cohorts (136 personas: Clinical/IO/Pregnancy/DASH/Allergies/B2B "
+            "Run ALL 13 canonical MiroLab cohorts (136 personas: Clinical/IO/Pregnancy/DASH/Allergies/B2B "
             "Dietitians/Trainers/B2C/SEO/UX/VC/Legal/IP) + Dual-Vision photo audit on a staged entity JSON using local GPUs."
         ),
         "inputSchema": {

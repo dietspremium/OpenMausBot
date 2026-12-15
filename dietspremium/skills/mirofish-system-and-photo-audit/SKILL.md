@@ -3,7 +3,7 @@ name: mirofish-system-and-photo-audit
 description: "Run DietsPremium MiroLab 3-Layer Engine audits (25,000 personas 40% INT / 60% EXT via System 1 Laya + System 2 TinyTroupe Vision on local GPU 192.168.1.243:18082) on website pages, system features, copywriting, campaign posts, and multimodal photo ratings."
 ---
 
-# MiroFish Offline — Audyt Systemu, Tekstów i Zdjęć (13 Kohort)
+# MiroLab — Audyt Systemu, Tekstów i Zdjęć (13 Kohort)
 
 Używaj tej procedury zawsze, gdy użytkownik chce ocenić pomysł na funkcję, stronę, ofertę, tekst kampanii albo zdjęcie (hero, okładka diety/e-booka, produkt, karta social media).
 

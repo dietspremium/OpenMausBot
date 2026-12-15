@@ -52,7 +52,7 @@ def get_campaign_catalog_context() -> dict[str, Any]:
                 "Pełne nazwy makro: Białko, Tłuszcze, Węglowodany, Błonnik, Indeks glikemiczny (IG)",
                 "Miary domowe w przepisach (łyżka, sztuka, garść, kromka — bez wagi kuchennej)",
                 "Subskrypcje: zawsze '0 zł Okres próbny' i 'Wypróbuj za darmo'",
-                "Obowiązkowa weryfikacja w MiroFish Offline >= 90% w języku polskim przed tłumaczeniem na DE/EN",
+                "Obowiązkowa weryfikacja w MiroLab >= 90% w języku polskim przed tłumaczeniem na DE/EN",
             ],
         },
         "target_channels": {

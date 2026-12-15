@@ -21,7 +21,7 @@ CONFIG_PATH = DATA_DIR / "config.json"
 
 DIETSPREMIUM_ROOT = os.environ.get("DIETSPREMIUM_ROOT", "/home/code33/Projects/dietspremium/html")
 OPENVIKING_DIR = os.environ.get("OPENVIKING_DIR", "/var/www/html/openviking")
-MIROFISH_DIR = os.environ.get("MIROFISH_DIR", "/var/www/html/mirofish-offline")
+MIROFISH_DIR = os.environ.get("MIROLAB_DIR", os.environ.get("MIROFISH_DIR", "/var/www/html/mirolab"))
 LOCAL_LLM_BASE = os.environ.get("LOCAL_LLM_BASE", "http://127.0.0.1:18083/v1").rstrip("/")
 MIROFISH_LLM_BASE = os.environ.get("MIROFISH_LLM_BASE", "http://192.168.1.243:18082/v1").rstrip("/")
 MIROFISH_DEFAULT_MODEL = os.environ.get("MIROFISH_DEFAULT_MODEL", "Qwen3.5-9B-Medical-Q4_K_M")

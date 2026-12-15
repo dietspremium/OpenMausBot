@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""MiroFish Offline 13-Cohort & Multimodal Photo Rating Client for OpenMausBot.
+"""MiroLab 13-Cohort & Multimodal Photo Rating Client for OpenMausBot.
 
-Reuses the canonical cohort registry in /var/www/html/mirofish-offline without
+Reuses the canonical cohort registry in /var/www/html/mirolab without
 duplicating personas. Routes cohort scoring to the local/LAN llama.cpp GPU node
 (default http://192.168.1.243:18082/v1) while combining deterministic Pillow
 pixel forensics + Vision LLM inspection for photo ratings.
@@ -253,7 +253,7 @@ def audit_text_with_cohorts(
     model_id, _ = detect_best_local_model(preferred=preferred_model)
 
     system_prompt = (
-        "Jesteś niezależnym, wymagającym panelem audytorów MiroFish Offline dla platformy DietsPremium (Nutrition OS). "
+        "Jesteś niezależnym, wymagającym panelem audytorów MiroLab dla platformy DietsPremium (Nutrition OS). "
         "Oceniasz propozycję z perspektywy przypisanej kohorty odbiorców — uczciwie, bez lukrowania i bez AI slopu. "
         "Zwracaj WYŁĄCZNIE poprawny obiekt JSON w języku polskim o polach:\n"
         "{\n"
@@ -541,7 +541,7 @@ def rate_photo_with_mirofish(
     model_id, _ = detect_best_local_model(preferred=preferred_model)
 
     system_prompt = (
-        "Jesteś krytycznym panelem wizyjnym MiroFish Offline dla platformy DietsPremium. "
+        "Jesteś krytycznym panelem wizyjnym MiroLab dla platformy DietsPremium. "
         "Oceniasz zdjęcie/grafikę na podstawie telemetrii pikseli oraz szczegółowej obserwacji wizyjnej. "
         "Nie zawyżaj ocen. Wyłapuj artefakty AI, nienaturalne kadry, słaby kontrast WCAG AAA, "
         "brak spójności z marką (Clinical Mint #1AD5B0, Pure White #FFFFFF, Warm Stone #F5F5F4, Charcoal #141414) "
