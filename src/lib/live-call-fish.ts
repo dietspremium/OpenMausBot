@@ -175,7 +175,8 @@ export class FishCall<S extends RelaySession = LiveFishSessionToken> {
   private relay(event: LiveFishRelayEvent): void {
     if (this.closed) return;
     this.outbox.push(event);
-    this.flushing ??= this.flush().finally(() => {
+    if (this.flushing) return;
+    this.flushing = this.flush().finally(() => {
       this.flushing = null;
     });
   }

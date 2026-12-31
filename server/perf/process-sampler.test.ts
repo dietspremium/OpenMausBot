@@ -80,11 +80,11 @@ describe("the sampler", () => {
       clock += 60_000; mono += 60_000;
     };
     // An idle server, and once every five minutes a minute of one full core in a build.
-    let serverCpu = 0, buildCpu = 0, total = 0;
+    let serverCpu = 0, total = 0;
     for (let minute = 0; minute <= 60; minute++) {
       serverCpu += 600; total += 600;
       const building = minute % 5 === 1;
-      if (building) { buildCpu += 60_000; total += 60_000; }
+      if (building) { total += 60_000; }
       const rows = [row(SERVER, 1, "node", serverCpu), row(200, SERVER, "claude", 1_000)];
       if (building) rows.push(row(900 + minute, 200, "make", 60_000));
       await step(rows, total + 1_000 * minute, null);

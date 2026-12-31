@@ -123,8 +123,9 @@ it("does not fail a turn that ends after a hand-off refused only because nothing
   });
   // The harness as the proxy reaches it: this hand-off is refused for what is left to do, not for anything that broke.
   const harness = createServer(async (request, response) => {
-    let data = "";
-    for await (const part of request) data += part.toString();
+    for await (const _part of request) {
+      // drain request stream
+    }
     response.setHeader("content-type", "application/json");
     if (request.url !== "/api/internal/coordinate-bots") { response.end("{}"); return; }
     response.statusCode = 409;

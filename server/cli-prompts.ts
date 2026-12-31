@@ -73,7 +73,7 @@ export function defaultSetupIo(input: TerminalInput = process.stdin, output: Ter
   const rich = () => output.isTTY === true && process.env.TERM !== "dumb" && process.env.NO_COLOR === undefined
     && (output.columns ?? 80) >= 30 && (output.rows ?? 24) >= 8;
 
-  const run = <T>(prompt: (context: PromptContext) => Promise<T | symbol>): Promise<T> => {
+  const run = <T>(prompt: (context: PromptContext) => Promise<T>): Promise<Exclude<T, symbol>> => {
     if (!input.isTTY || !input.setRawMode) throw new Error("Setup needs an interactive terminal.");
     const raw = input.isRaw === true;
     const flowing = input.readableFlowing === true;
@@ -120,7 +120,7 @@ export function defaultSetupIo(input: TerminalInput = process.stdin, output: Ter
         settled = true;
         if (failure) throw failure;
         if (isCancel(value)) throw new SetupCancelled();
-        return value as T;
+        return value as Exclude<T, symbol>;
       } catch (error) {
         if (!settled) controller.abort(error);
         throw failure ?? error;

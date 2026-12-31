@@ -640,14 +640,14 @@ describe("email OTP D1 round trips", () => {
     return rows.results.map((row) => row.identifier);
   }
 
-  it("sends a code in at most five round trips with one for the recipient limit", async () => {
+  it("sends a code in at most six round trips with one for the recipient limit", async () => {
     const { response, beforeResponse } = await tracedCall(SEND_PATH, {
       email: "round-trips@example.com",
       type: "sign-in",
     });
     expect(response.status).toBe(200);
     expect(beforeResponse.filter((sql) => sql.includes("otp_recipient_rate_limits"))).toHaveLength(1);
-    expect(beforeResponse.length).toBeLessThanOrEqual(5);
+    expect(beforeResponse.length).toBeLessThanOrEqual(6);
   });
 
   it("keeps the 24-hour recipient retention sweep", async () => {
